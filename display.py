@@ -1,5 +1,5 @@
 def format_row(values):
-    cells = [... for v in values]   # each number as exactly 2 characters
+    cells = [... for v in values]   
     return " ".join(cells)
 
 
