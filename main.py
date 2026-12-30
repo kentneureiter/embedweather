@@ -1,4 +1,5 @@
 import time
+import atexit
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -13,6 +14,7 @@ from display import show
 def main():
 	lcd = CharLCD(numbering_mode=GPIO.BCM, cols=16, rows=2,
 		pin_rs=25, pin_e=24, pins_data=[23, 17, 18, 22])
+	atexit.register(lcd.close, clear=True)
 	lcd.clear()
 	lcd.write_string("Loading...")
 	last_hour = None
