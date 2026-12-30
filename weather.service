@@ -1,0 +1,7 @@
+[Service]
+User=kentneu8
+WorkingDirectory=/home/kentneu8/weather-monitor
+ExecStart=/home/kentneu8/weather/bin/python main.py
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGINT
