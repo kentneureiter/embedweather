@@ -10,6 +10,16 @@ from RPi import GPIO
 from fetch import get_forecast
 from display import show
 
+def reset_lcd():
+	"""Put the LCD in a known state, even if it was already running."""
+	GPIO.setmode(GPIO.BCM)
+	GPIO.setup([25, 24, 23, 17, 18, 22], GPIO.OUT, initial=GPIO.LOW)
+	GPIO.output([23, 17], GPIO.HIGH)    # D4 and D5 on = the number 3
+	for _ in range(3):
+		GPIO.output(24, GPIO.HIGH)     
+		time.sleep(0.001)
+		GPIO.output(24, GPIO.LOW)
+		time.sleep(0.005)
 
 def main():
 	lcd = CharLCD(numbering_mode=GPIO.BCM, cols=16, rows=2,
